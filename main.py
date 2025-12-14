@@ -7,17 +7,18 @@ from bioc import biocxml
 import matplotlib.pyplot as plt
 
 
-def get_related_articles(search_text):
-    r = requests.get(f'https://www.ncbi.nlm.nih.gov/research/pubtator3-api/search/?text={search_text}')
+def get_related_articles(relevant_text, pages):
     articles = {}
     found = 0
-    for article in r.json()['results']:
-        found += 1
-        date = datetime.fromisoformat(article['date'].replace('Z', '+00:00'))
-        if date.year in articles:
-            articles[date.year].append(article['pmid'])
-        else:
-            articles[date.year] = [article['pmid']]
+    for page in range(1, pages + 1):
+        r = requests.get(f'https://www.ncbi.nlm.nih.gov/research/pubtator3-api/search/?text={relevant_text}&page={page}')
+        for article in r.json()['results']:
+            found += 1
+            date = datetime.fromisoformat(article['date'].replace('Z', '+00:00'))
+            if date.year in articles:
+                articles[date.year].append(article['pmid'])
+            else:
+                articles[date.year] = [article['pmid']]
     print(f"Found {found} related articles")
     sorted_articles = dict(sorted(articles.items(), key=lambda item: item[0]))
     return sorted_articles
@@ -40,22 +41,24 @@ def count_term_hits(sorted_articles, search_text):
     return data
 
 
-def plot_line_graph(data_dict, search_text):
+def plot_line_graph(data_dict, search_text, relevant_text):
     print(data_dict)
     data_series = pd.Series(data_dict)
     data_series.plot.bar()
     plt.xlabel('Year')
     plt.ylabel('Hits')
-    plt.title(f'History of Term Hits For: "{search_text}"')
+    plt.bar_label(data_series)
+    plt.title(f'Term Hits For: "{search_text}" In Relevant Articles For: "{relevant_text}"')
     plt.show()
 
 
-def analyze_text_count(search_text):
-    articles = get_related_articles(search_text)
+def analyze_text_count(relevant_text, pages, search_text):
+    articles = get_related_articles(relevant_text, pages)
     data_dict = count_term_hits(articles, search_text)
-    plot_line_graph(data_dict, search_text)
+    plot_line_graph(data_dict, search_text, relevant_text)
 
 
-search_text = "bioinformatics"
-analyze_text_count(search_text)
-
+relevant_text = "bioinformatics"
+pages = 5
+search_text = "cancer"
+analyze_text_count(relevant_text, pages, search_text)
