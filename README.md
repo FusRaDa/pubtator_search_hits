@@ -6,9 +6,9 @@ The variables are:
 - search_text: STRING used to count number of matches in each relevant article.
 
 Here is an example with the generated bar graph:
-relevant_text = "bioinformatics"
-pages = 5
-search_text = "cancer"
+- relevant_text = "bioinformatics"
+- pages = 5
+- search_text = "cancer"
 
 ![alt text](Figure_1.png)
 
