@@ -41,21 +41,20 @@ def count_term_hits(sorted_articles, search_text):
     return data
 
 
-def plot_line_graph(data_dict, search_text, relevant_text):
+def plot_bar_graph(data_dict, search_text, relevant_text):
     print(data_dict)
     data_series = pd.Series(data_dict)
-    data_series.plot.bar()
+    ax = data_series.plot(kind='bar', rot=0, title=f'Term Hits For: "{search_text}" In Relevant Articles For: "{relevant_text}"')
+    ax.bar_label(ax.containers[0], fmt='{:,.0f}')
     plt.xlabel('Year')
     plt.ylabel('Hits')
-    plt.bar_label(data_series)
-    plt.title(f'Term Hits For: "{search_text}" In Relevant Articles For: "{relevant_text}"')
     plt.show()
 
 
 def analyze_text_count(relevant_text, pages, search_text):
     articles = get_related_articles(relevant_text, pages)
     data_dict = count_term_hits(articles, search_text)
-    plot_line_graph(data_dict, search_text, relevant_text)
+    plot_bar_graph(data_dict, search_text, relevant_text)
 
 
 relevant_text = "bioinformatics"

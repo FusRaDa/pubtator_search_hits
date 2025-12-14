@@ -10,4 +10,8 @@ relevant_text = "bioinformatics"
 pages = 5
 search_text = "cancer"
 
+![alt text](Figure_1.png)
+
+**Note that going through each article will take 1 second as there is a sleep timer set. This is to prevent overloading the API.
+
 Chih-Hsuan Wei, Robert Leaman, Zhiyong Lu (2016). Beyond accuracy: Creating interoperable and s calable text mining web services, Bioinformatics, DOI:10.1093/bioinformatics/btv760.
