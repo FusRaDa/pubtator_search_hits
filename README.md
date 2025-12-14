@@ -12,6 +12,9 @@ Here is an example with the generated bar graph:
 
 ![alt text](Figure_1.png)
 
-**Note that going through each article will take 1 second as there is a sleep timer set. This is to prevent overloading the API.
+* Note that going through each article will take 1 second as there is a sleep timer set. This is to prevent overloading the API.
+* There were some unresolved challenges I found in building this script:
+  * Full text of articles are not always available since they are hosted by another publisher.
+  * Multiple keywords could be added as feature in the future.
 
 Chih-Hsuan Wei, Robert Leaman, Zhiyong Lu (2016). Beyond accuracy: Creating interoperable and s calable text mining web services, Bioinformatics, DOI:10.1093/bioinformatics/btv760.
